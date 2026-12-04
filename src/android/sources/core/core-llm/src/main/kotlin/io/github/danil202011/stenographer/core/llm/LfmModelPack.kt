@@ -1,0 +1,26 @@
+package io.github.danil202011.stenographer.core.llm
+
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesIntoSet
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.binding
+import io.github.danil202011.stenographer.common.models.ModelInstaller
+import io.github.danil202011.stenographer.core.domain.engine.EngineKind
+import io.github.danil202011.stenographer.core.domain.engine.ModelPack
+
+/** Веса LLM для подготовки моделей при первом запуске. */
+@Inject
+@ContributesIntoSet(AppScope::class, binding<ModelPack>())
+class LfmModelPack(private val installer: ModelInstaller) : ModelPack {
+    override val kind = EngineKind.Llm
+    override val title = "Протокол встречи"
+    override val sizeBytes = LfmModel.ASSET.sizeBytes
+
+    override fun isInstalled() = installer.isInstalled(LfmModel.ASSET)
+
+    override fun isAvailable() = installer.isAvailable(LfmModel.ASSET)
+
+    override suspend fun install(onBytesCopied: (Long) -> Unit) {
+        installer.install(LfmModel.ASSET, onBytesCopied)
+    }
+}
