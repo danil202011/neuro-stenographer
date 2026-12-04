@@ -43,6 +43,7 @@ __pycache__/
 # Веса моделей и нативные AAR не храним в git: их скачивает скрипт
 /models/
 **/src/main/assets/models/
+ios/NeuroStenographer/Resources/Models/T-one/
 *.onnx
 *.gguf
 *.nemo
